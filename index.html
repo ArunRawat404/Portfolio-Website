@@ -114,8 +114,9 @@
 </head>
 
 <body>
-  <div id="root">
-    <!-- Static summary shown before JavaScript loads (and to crawlers that don't run JS). React replaces it on load. -->
+  <div id="root"></div>
+  <!-- Plain summary for crawlers and browsers without JavaScript. Normal visitors never see it. -->
+  <noscript>
     <div style="max-width:720px;margin:120px auto;padding:0 16px;color:#afb0b6;font-family:sans-serif;">
       <h1 style="color:#fff;">Arun Rawat – Software Engineer</h1>
       <p>Hi, I am Arun Rawat, a Software Engineer at Cumulations Technologies in Bengaluru, India. I work on backend and
@@ -127,7 +128,7 @@
         <a href="https://codepen.io/arunrawat404" style="color:#fff;">CodePen</a>
       </p>
     </div>
-  </div>
+  </noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 
