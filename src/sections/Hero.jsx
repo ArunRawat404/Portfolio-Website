@@ -1,16 +1,10 @@
-import { Canvas } from '@react-three/fiber';
-import { PerspectiveCamera } from '@react-three/drei'
-import { Suspense } from "react";
+import { Suspense, lazy } from "react";
 import { useMediaQuery } from 'react-responsive';
 import { calculateSizes } from '../constants/index';
-import HackerRoom from "../components/HackerRoom";
-import CanvasLoader from "../components/CanvasLoader";
-import Target from "../components/Target";
-import ReactLogo from "../components/ReactLogo";
-import Cube from "../components/Cube";
-import Rings from "../components/Rings";
-import HeroCamera from "../components/HeroCamera";
 import Button from "../components/Button";
+import SafeBoundary from "../components/SafeBoundary";
+
+const HeroScene = lazy(() => import("../components/HeroScene"));
 
 const Hero = () => {
     // Use media queries to determine screen size
@@ -23,33 +17,18 @@ const Hero = () => {
     return (
         <section className="relative flex flex-col w-full min-h-screen" id="home">
             <div className="flex flex-col w-full gap-3 mx-auto mt-20 sm:mt-36 c-space">
-                <p className="text-xl font-medium text-center text-white sm:text-3xl font-generalsans">
-                    Hi, I am Arun Rawat <span className="waving-hand">👋</span>
-                </p>
-                <p className="hero_tag text-gray_gradient">a Software Engineer</p>
+                <h1 className="text-xl font-medium text-center text-white sm:text-3xl font-generalsans">
+                    Hi, I am Arun Rawat <span className="waving-hand" aria-hidden="true">👋</span>
+                </h1>
+                <h2 className="hero_tag text-gray_gradient">a Software Engineer</h2>
             </div>
 
             <div className="absolute inset-0 w-full h-full">
-                <Canvas className="w-full h-full">
-                    <Suspense fallback={<CanvasLoader />}>
-                        <PerspectiveCamera makeDefault position={[0, 0, 30]} />
-
-                        <HeroCamera isMobile={isMobile}>
-                            <HackerRoom scale={sizes.deskScale} position={sizes.deskPosition} rotation={[0.1, -Math.PI, 0]} />
-                        </HeroCamera>
-
-                        <group>
-                            {/* <Target position={sizes.targetPosition} /> */}
-                            <Cube position={sizes.targetPosition} />
-                            <ReactLogo position={sizes.reactLogoPosition} />
-                            <Rings position={sizes.ringPosition} />
-                            <Cube position={sizes.cubePosition} />
-                        </group>
-
-                        <ambientLight intensity={1} />
-                        <directionalLight position={[10, 10, 10]} intensity={0.5} />
+                <SafeBoundary>
+                    <Suspense fallback={null}>
+                        <HeroScene sizes={sizes} isMobile={isMobile} />
                     </Suspense>
-                </Canvas>
+                </SafeBoundary>
             </div>
 
             <div className="absolute left-0 right-0 z-10 w-full bottom-7 c-space">
