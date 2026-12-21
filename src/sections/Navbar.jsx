@@ -22,11 +22,11 @@ const Navbar = () => {
         <header className="fixed top-0 left-0 right-0 z-50 text-white bg-black/90">
             <div className="mx-auto max-w-7xl">
                 <div className="flex items-center justify-between py-5 mx-auto c-space">
-                    <a href="/" className="text-xl font-bold transition-colors text-neutral-400 hover:text-white ">
+                    <a href="/" className="text-xl font-bold transition-colors text-neutral-400 hover:text-white " aria-label="Arun Rawat – Home">
                         Arun
                     </a>
                     <button onClick={toggleMenu} className="flex text-neutral-400 hover:text-white focus:outline-none sm:hidden" aria-label="Toggle Menu">
-                        <img src={isOpen ? "assets/close.svg" : "assets/menu.svg"} alt="toggle" className="w-6 h-6" />
+                        <img src={isOpen ? "assets/close.svg" : "assets/menu.svg"} alt="Toggle menu" className="w-6 h-6" />
                     </button>
 
                     <nav className="hidden sm:flex">

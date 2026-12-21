@@ -1,9 +1,8 @@
 import { myProjects } from "../constants";
-import { Suspense, useState } from "react";
-import { Canvas } from '@react-three/fiber';
-import { Center, OrbitControls } from "@react-three/drei";
-import CanvasLoader from "../components/CanvasLoader";
-import DemoComputer from "../components/DemoComputer";
+import { Suspense, lazy, useState } from "react";
+import SafeBoundary from "../components/SafeBoundary";
+
+const ProjectScene = lazy(() => import("../components/ProjectScene"));
 
 const projectCount = myProjects.length;
 
@@ -24,17 +23,17 @@ const Projects = () => {
 
     return (
         <section className="my-20 c-space" id="projects">
-            <p className="head-text">My Project</p>
+            <h2 className="head-text">My Projects</h2>
             <div className="grid w-full grid-cols-1 gap-5 mt-12 lg:grid-cols-2">
                 <div className="relative flex flex-col gap-5 px-5 py-10 shadow-2xl sm:p-10 shadow-black-200">
                     <div className="absolute top-0 right-0">
-                        <img src={currentProject.spotlight} alt="spotlight" className="object-cover w-full h-48 rounded-xl" />
+                        <img src={currentProject.spotlight} alt="" className="object-cover w-full h-48 rounded-xl" />
                     </div>
                     <div className="p-3 rounded-lg backdrop-filter backdrop-blur-3xl w-fit" style={currentProject.logoStyle}>
-                        <img className="w-10 h-10 shadow-sm" src={currentProject.logo} alt="logo" />
+                        <img className="w-10 h-10 shadow-sm" src={currentProject.logo} alt={`${currentProject.title} logo`} />
                     </div>
                     <div className="flex flex-col gap-5 my-5 text-white-600">
-                        <p className="text-2xl font-semibold text-white animatedText">{currentProject.title}</p>
+                        <h3 className="text-2xl font-semibold text-white animatedText">{currentProject.title}</h3>
                         <p className="animatedText">{currentProject.desc}</p>
                         <p className="animatedText">{currentProject.subdesc}</p>
                     </div>
@@ -75,18 +74,11 @@ const Projects = () => {
                     </div>
                 </div>
                 <div className="border rounded-lg border-black-300 bg-black-200 h-96 md:h-full">
-                    <Canvas>
-                        <ambientLight intensity={Math.PI} />
-                        <directionalLight position={[10, 10, 5]} />
-                        <Center >
-                            <Suspense fallback={<CanvasLoader />}>
-                                <group scale={2} position={[0, -3, 0]} rotation={[0, -0.1, 0]}>
-                                    <DemoComputer texture={currentProject.texture} />
-                                </group>
-                            </Suspense>
-                        </Center>
-                        <OrbitControls maxPolarAngle={Math.PI / 2} enableZoom={false} enablePan={false} />
-                    </Canvas>
+                    <SafeBoundary>
+                    <Suspense fallback={null}>
+                        <ProjectScene texture={currentProject.texture} />
+                    </Suspense>
+                    </SafeBoundary>
                 </div>
             </div>
         </section>

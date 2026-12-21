@@ -79,7 +79,7 @@ export const myProjects = [
         desc: "A cutting-edge web portfolio showcasing dynamic 3D elements, including an immersive hacker-themed hero section and an interactive 3D globe pinpointing the user’s location. This portfolio features live project demos within a 3D computer model.",
         subdesc:
             "Built using React Three Fiber for efficient 3D rendering and GSAP for smooth animations, the website ensures a seamless, fully responsive browsing experience across all devices.",
-        live_href: 'https://arunrawat.tech/',
+        live_href: 'https://arunrawat404.vercel.app/',
         github_href: 'https://github.com/ArunRawat404/Portfolio-Website',
         texture: '/textures/project/portfolio_demo.mp4',
         logo: '/assets/project-portfolio_logo.png',
@@ -255,6 +255,22 @@ export const clientReviews = [
 export const workExperiences = [
     {
         id: 1,
+        name: 'Cumulations Technologies',
+        pos: 'Software Engineer',
+        duration: 'April 2026 - Present',
+        icon: '/assets/cumulations.png',
+        points: [
+            "Worked on Oracle EBS migration for BAMUL (Bangalore Milk Union Limited), developing and deploying custom integrations for Order Management, Accounts Receivable, General Ledger, and GST E-Invoice modules.",
+            "Built an end-to-end GST e-invoicing pipeline in Oracle EBS, processing 89,368 API calls across 69,859 invoices; developed bulk-generation, retry, and error-reporting workflows for 30,226 failed transactions.",
+            "Automated GST portal extraction and bulk credit memo submission using Python and Selenium, recovering 2,874 missing IRN records across 225 GSTINs and processing approximately ₹40 crore in invoices within 2 days.",
+            "Optimized invoice PDF generation from ~2 minutes to under 5 seconds through SQL optimization and caching, while reducing daily email bursting from 6+ hours to under 20 minutes for ~6,000 invoices delivered to 2,000+ customers.",
+            "Engineered parallel Oracle EBS OM-to-AR migration using wrapper programs and concurrent requests, reducing one month's processing time from ~7 days to 6–8 hours.",
+            "Developed a Node.js SCADA dashboard integrating MySQL and OCI data for 110,558+ farmers and 2,349 DCS societies.",
+        ],
+        animation: 'victory',
+    },
+    {
+        id: 2,
         name: 'Aximox',
         pos: 'Backend Developer',
         duration: 'July 2025 - August 2025',
@@ -267,10 +283,10 @@ export const workExperiences = [
         animation: 'victory',
     },
     {
-        id: 2,
+        id: 3,
         name: 'Freelancer',
         pos: 'Junior Software Engineer',
-        duration: 'May 2024 - Present',
+        duration: 'May 2024 - March 2026',
         icon: '/assets/freelancer.png',
         points: [
             "Configured and Dockerized a RYOD blockchain node, integrating it with a mining pool for one-command deployment, reducing setup time by 90%.",
@@ -280,7 +296,7 @@ export const workExperiences = [
         animation: 'victory',
     },
     {
-        id: 3,
+        id: 4,
         name: 'Fabstir',
         pos: 'Frontend Developer Intern',
         duration: 'June 2022 - August 2022',

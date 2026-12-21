@@ -67,7 +67,7 @@ const Contact = () => {
                         <div className="ml-auto text-white-500" >+</div>
                     </div>
                     <div className="py-6 contact-container">
-                        <h3 className="head-text">Let's Connect</h3>
+                        <h2 className="head-text">Let's Connect</h2>
                         <p className="mt-3 text-lg text-white-600">
                             Whether you're looking to build a new website, improve your existing platform, or bring a unique project to life, I'm here to help.
                         </p>

@@ -4,7 +4,7 @@ const Experience = () => {
     return (
         <section className="my-20 c-space" id="experience">
             <div className="w-full text-white-600">
-                <h3 className="head-text">Work Experience</h3>
+                <h2 className="head-text">Work Experience</h2>
 
                 <div className="work-container">
                     <div className="work-canvas">
@@ -17,12 +17,12 @@ const Experience = () => {
                             <div key={index} className="work-content_container group">
                                 <div className="flex flex-col items-center justify-start h-full py-2">
                                     <div className="work-content_logo">
-                                        <img src={item.icon} alt="logo" className="w-full h-full" />
+                                        <img src={item.icon} alt={`${item.name} logo`} className="w-full h-full" />
                                     </div>
                                     <div className="work-content_bar" />
                                 </div>
                                 <div className="sm:p-5 px-2.5 py-5">
-                                    <p className="font-bold text-white-800"> {item.name} </p>
+                                    <h3 className="font-bold text-white-800"> {item.name} </h3>
                                     <p className="mb-5 text-sm"> {item.pos} |  {item.duration} </p>
                                     <p className="transition duration-500 ease-in-out group-hover:text-white">{item.title}</p>
                                     <ul className='mt-5 ml-5 space-y-2 list-disc'>

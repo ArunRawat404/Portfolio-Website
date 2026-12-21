@@ -47,3 +47,7 @@ sftp-config.json
 *.njsproj
 *.sln
 *.sw?
+# Local-only notes and tool config
+docs/SEO-GUIDE.md
+.claude/
+.vercel
