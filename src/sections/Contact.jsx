@@ -36,8 +36,8 @@ const Contact = () => {
         } catch (error) {
             setLoading(false);
             console.log(error);
-            setNotification({ type: 'error', message: 'Something went wrong!' });
-            setForm({ name: '', email: '', message: '' });
+            // Keep what the visitor typed so they don't lose their message.
+            setNotification({ type: 'error', message: `Something went wrong! Please email me at ${myEmail}` });
         }
     };
 
