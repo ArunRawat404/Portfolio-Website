@@ -21,7 +21,7 @@ Contact: arunrawatar404@gmail.com
 - [Three.js Portfolio Website](https://arunrawat404.vercel.app/): This site, built with React Three Fiber and GSAP. Code: https://github.com/ArunRawat404/Portfolio-Website
 - [Airline Management System](https://github.com/ArunRawat404/Flight-Booking-Backend): Microservice flight-booking backend with Node.js, Express, MySQL and RabbitMQ.
 - [Crypto Wallet Browser Extension](https://github.com/ArunRawat404/crypto-wallet): Browser crypto wallet built with React, Moralis APIs and Web3.js.
-- [2048 Game](https://github.com/ArunRawat404/2048-Game): Python Tkinter version of 2048.
+- [AI Customer Support Chat](https://spur-chat-nine.vercel.app/): Full-stack AI support chat with saved conversations and switchable LLMs (React, TypeScript, Node.js, PostgreSQL, OpenAI/Claude/Gemini). Code: https://github.com/ArunRawat404/spur-chat
 
 ## Profiles
 
