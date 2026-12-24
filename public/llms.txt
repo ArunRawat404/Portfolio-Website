@@ -8,7 +8,7 @@ Contact: arunrawatar404@gmail.com
 
 ## Work experience
 
-- **Software Engineer, Cumulations Technologies** (April 2026 - Present, Bengaluru): Oracle EBS migration and integrations for BAMUL (Bangalore Milk Union Limited), covering Order Management, Accounts Receivable, General Ledger and GST E-Invoice. Built a GST e-invoicing pipeline (89,368 API calls across 69,859 invoices), automated GST portal work with Python and Selenium, cut invoice PDF generation from ~2 minutes to under 5 seconds, sped up OM-to-AR migration from ~7 days to 6-8 hours, and built a Node.js SCADA dashboard (MySQL + OCI) for 110,558+ farmers.
+- **Software Engineer, Cumulations Technologies** (April 2026 - Present, Bengaluru): Oracle EBS migration and integrations for a large dairy cooperative, covering Order Management, Accounts Receivable, General Ledger and GST E-Invoice. Built a GST e-invoicing pipeline (89,368 API calls across 69,859 invoices), automated GST portal work with Python and Selenium, cut invoice PDF generation from ~2 minutes to under 5 seconds, sped up OM-to-AR migration from ~7 days to 6-8 hours, and built a Node.js SCADA dashboard (MySQL + OCI) for 110,558+ farmers.
 - **Backend Developer, Aximox** (July 2025 - August 2025): Backend with Nest.js, TypeScript and Neon Postgres; real-time chat with socket.io load tested to 600 concurrent users; AI agent workflows with Inngest, Gemini, Claude, OpenAI and E2B sandboxes.
 - **Junior Software Engineer, Freelancer** (May 2024 - March 2026): Dockerized a RYOD blockchain node with mining pool integration; Python/OCR/AutoHotkey and Selenium automation projects.
 - **Frontend Developer Intern, Fabstir** (June 2022 - August 2022): Landing page for a blockchain startup with HTML, Tailwind CSS and JavaScript.
