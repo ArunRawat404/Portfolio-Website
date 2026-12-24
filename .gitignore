@@ -48,6 +48,6 @@ sftp-config.json
 *.sln
 *.sw?
 # Local-only notes and tool config
-docs/SEO-GUIDE.md
+docs/
 .claude/
 .vercel
