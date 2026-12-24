@@ -38,6 +38,44 @@ export const navLinks = [
 
 export const myProjects = [
     {
+        title: "AI Natural-Language-to-SQL Agent",
+        desc: "An LLM-powered context graph that unifies SAP Order-to-Cash data and lets you ask questions in plain English. The agent writes SQL, runs it against the data and explains the answer, while highlighting the matching orders, deliveries and invoices on a live graph.",
+        subdesc:
+            "Built with Python, FastAPI and the Google Gemini API, using a two-step prompting pipeline with deterministic SQL generation, conversation memory and guardrails that reject off-topic questions. The graph is rendered with NetworkX and Cytoscape.js, and the app is deployed on Vercel.",
+        live_href: 'https://o2c-graph-agent.vercel.app/',
+        github_href: 'https://github.com/ArunRawat404/Dodge-Ai-Graph-Data-Modeling-System',
+        texture: '/textures/project/o2c_graph_agent_demo.mp4',
+        logo: '/assets/project-o2c-graph_logo.png',
+        logoStyle: {
+            backgroundColor: '#0E1F38',
+            border: '0.2px solid #0E2D58',
+            boxShadow: '0px 0px 60px 0px #2F67B64D',
+        },
+        spotlight: '/assets/spotlight4.png',
+        tags: [
+            {
+                id: 1,
+                name: 'Python',
+                path: '/assets/python.png',
+            },
+            {
+                id: 2,
+                name: 'FastAPI',
+                path: '/assets/fastapi.svg',
+            },
+            {
+                id: 3,
+                name: 'Gemini',
+                path: '/assets/gemini.svg',
+            },
+            {
+                id: 4,
+                name: 'SQLite',
+                path: '/assets/sqlite.svg',
+            },
+        ],
+    },
+    {
         title: "forms-launcher: Oracle EBS Forms on Linux",
         desc: "An open-source tool that opens Oracle E-Business Suite Forms natively on Linux with a single command, with no Windows machine or remote desktop needed. It opens the EBS login page, waits for the Forms download and starts it automatically.",
         subdesc:
