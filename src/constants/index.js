@@ -38,6 +38,39 @@ export const navLinks = [
 
 export const myProjects = [
     {
+        title: "forms-launcher: Oracle EBS Forms on Linux",
+        desc: "An open-source tool that opens Oracle E-Business Suite Forms natively on Linux with a single command, with no Windows machine or remote desktop needed. It opens the EBS login page, waits for the Forms download and starts it automatically.",
+        subdesc:
+            "Built with shell scripting and OpenWebStart, it fixes the five issues that break Forms on Linux: the failing browser check, windows closing after a few seconds, dialog freezes, reused single-use downloads and leftover Java processes. One-command install for Debian/Ubuntu/Mint, Arch and Fedora.",
+        live_href: 'https://github.com/ArunRawat404/forms-launcher',
+        github_href: 'https://github.com/ArunRawat404/forms-launcher',
+        texture: '/textures/project/forms_launcher_demo.mp4',
+        logo: '/assets/project-forms-launcher_logo.png',
+        logoStyle: {
+            backgroundColor: '#2A1816',
+            border: '0.2px solid #36201D',
+            boxShadow: '0px 0px 60px 0px #AA3C304D',
+        },
+        spotlight: '/assets/spotlight1.png',
+        tags: [
+            {
+                id: 1,
+                name: 'Oracle EBS',
+                path: '/assets/oracle.svg',
+            },
+            {
+                id: 2,
+                name: 'Linux',
+                path: '/assets/linux.svg',
+            },
+            {
+                id: 3,
+                name: 'Bash',
+                path: '/assets/bash.svg',
+            },
+        ],
+    },
+    {
         title: "3D T-shirt customizer",
         desc: "A visually captivating web app that allows users to design 3D shirts in real-time. Built with React.js, Three.js, TailwindCSS, and Framer Motion, it provides an interactive platform for customizing t-shirt designs with rotating models and real-time color changes.",
         subdesc:
