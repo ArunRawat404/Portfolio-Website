@@ -15,6 +15,7 @@ Contact: arunrawatar404@gmail.com
 
 ## Projects
 
+- [forms-launcher](https://github.com/ArunRawat404/forms-launcher): Open-source tool that opens Oracle E-Business Suite Forms natively on Linux with one command (Shell, OpenWebStart).
 - [3D T-shirt Customizer](https://3-d-t-shirt-customizer.vercel.app/): Real-time 3D shirt designer built with React, Three.js, Tailwind CSS and Framer Motion. Code: https://github.com/ArunRawat404/3D-T-Shirt-Customization
 - [Three.js Portfolio Website](https://arunrawat404.vercel.app/): This site, built with React Three Fiber and GSAP. Code: https://github.com/ArunRawat404/Portfolio-Website
 - [Airline Management System](https://github.com/ArunRawat404/Flight-Booking-Backend): Microservice flight-booking backend with Node.js, Express, MySQL and RabbitMQ.
