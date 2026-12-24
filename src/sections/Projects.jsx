@@ -27,7 +27,7 @@ const Projects = () => {
             <div className="grid w-full grid-cols-1 gap-5 mt-12 lg:grid-cols-2">
                 <div className="relative flex flex-col gap-5 px-5 py-10 shadow-2xl sm:p-10 shadow-black-200">
                     <div className="absolute top-0 right-0">
-                        <img src={currentProject.spotlight} alt="" className="object-cover w-full h-48 rounded-xl" />
+                        <img src={currentProject.spotlight} alt={`${currentProject.title} spotlight background`} className="object-cover w-full h-48 rounded-xl" />
                     </div>
                     <div className="p-3 rounded-lg backdrop-filter backdrop-blur-3xl w-fit" style={currentProject.logoStyle}>
                         <img className="w-10 h-10 shadow-sm" src={currentProject.logo} alt={`${currentProject.title} logo`} />
