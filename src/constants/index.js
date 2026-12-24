@@ -39,9 +39,9 @@ export const navLinks = [
 export const myProjects = [
     {
         title: "AI Text-to-SQL Agent",
-        desc: "Ask questions about SAP Order-to-Cash data in plain English. An LLM agent turns each question into SQL, runs it and explains the answer, while highlighting the matching orders, deliveries and invoices on an interactive graph.",
+        desc: "Ask questions about SAP Order-to-Cash data in plain English. An LLM agent turns each question into SQL, runs it and explains the answer, while highlighting the matching sales orders, deliveries, invoices and payments on an interactive graph view.",
         subdesc:
-            "Built with Python, FastAPI, SQLite and the Gemini API, with deterministic SQL, conversation memory and guardrails against off-topic questions. The graph uses NetworkX and Cytoscape.js, and the app is deployed on Vercel.",
+            "Built with Python, FastAPI, SQLite and the Gemini API, with deterministic SQL and guardrails against off-topic questions. The graph uses NetworkX and Cytoscape.js, deployed on Vercel.",
         live_href: 'https://o2c-graph-agent.vercel.app/',
         github_href: 'https://github.com/ArunRawat404/Dodge-Ai-Graph-Data-Modeling-System',
         texture: '/textures/project/o2c_graph_agent_demo.mp4',
@@ -77,9 +77,9 @@ export const myProjects = [
     },
     {
         title: "Forms Launcher for Linux",
-        desc: "An open-source tool that opens Oracle E-Business Suite Forms natively on Linux with one command, with no Windows machine or remote desktop. It opens the login page, waits for the Forms download and starts it automatically.",
+        desc: "An open-source tool that opens Oracle E-Business Suite Forms natively on Linux with a single command, with no Windows machine or remote desktop needed. It opens the EBS login page, waits for the Forms download and starts it for you automatically.",
         subdesc:
-            "Built with shell scripting and OpenWebStart, it fixes the issues that break Forms on Linux, from failed launches to frozen dialogs. Installs on Ubuntu, Arch and Fedora. Independent project, not affiliated with Oracle.",
+            "Built with shell scripting and OpenWebStart, it fixes the issues that break Forms on Linux, like frozen dialogs. Installs on Ubuntu, Arch and Fedora. Not affiliated with Oracle.",
         live_href: 'https://github.com/ArunRawat404/forms-launcher',
         github_href: 'https://github.com/ArunRawat404/forms-launcher',
         texture: '/textures/project/forms_launcher_demo.mp4',
