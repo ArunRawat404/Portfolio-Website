@@ -37,7 +37,7 @@
       "mainEntityOfPage": "https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/",
       "image": "https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/cover.png",
       "datePublished": "2026-12-30",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "keywords": "Oracle EBS, Oracle Forms, Linux, frmservlet, JNLP, OpenWebStart, Java 8",
       "author": {
@@ -94,7 +94,7 @@
   <main>
     <article>
 <h1>Oracle EBS Forms doesn't support Linux desktops, so we made it work ourselves</h1>
-<p class="subtitle">How two Linux users got tired of a slow remote desktop, made a jugaad (a quick homemade fix), and then turned it into an open source tool.</p>
+<p class="subtitle">How two Linux users got tired of a slow remote desktop, made a jugaad (a quick homemade fix), and then turned it into an open source tool, <a href="https://github.com/ArunRawat404/forms-launcher">forms-launcher</a>.</p>
 <p class="meta">By <a href="/" rel="author">Arun Rawat</a> · <time datetime="2026-12-30">30 December 2026</time></p>
 <p>Our team works on Oracle E-Business Suite. Some of us use Windows and some of us, including me, use Linux.</p>
 <p>For the Windows people, life is simple. You log in to EBS in the browser, click a form, a small file downloads, and the form opens.</p>
@@ -135,7 +135,7 @@
 <p>But it was a jugaad. The paths were hardcoded, the server address was written inside the script, and it worked on exactly two laptops.</p>
 <h2>Why not make it proper?</h2>
 <p>After a month I thought, we can't be the only two people with this problem. If there's a third person on Linux somewhere using a remote desktop just to open a form, they shouldn't have to go through all this again.</p>
-<p>So I started building it as a real open source tool, something anyone can set up with a simple installer. It's called <strong>forms-launcher</strong>.</p>
+<p>So I started building it as a real open source tool, something anyone can set up with a simple installer. It's called <strong><a href="https://github.com/ArunRawat404/forms-launcher">forms-launcher</a></strong>.</p>
 <p>It's a Bash script. There's no server and nothing running in the background waiting for you. The flow is:</p>
 <ol>
 <li>You run <code>forms-launcher</code> and it opens your EBS login page in the browser.</li>
