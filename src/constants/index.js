@@ -344,7 +344,7 @@ export const workExperiences = [
             "Worked on Oracle EBS migration for a large dairy cooperative, developing and deploying custom integrations for Order Management, Accounts Receivable, General Ledger, and GST E-Invoice modules.",
             "Built an end-to-end GST e-invoicing pipeline in Oracle EBS, processing 89,368 API calls across 69,859 invoices; developed bulk-generation, retry, and error-reporting workflows for 30,226 failed transactions.",
             "Automated GST portal extraction and bulk credit memo submission using Python and Selenium, recovering 2,874 missing IRN records across 225 GSTINs and processing approximately ₹40 crore in invoices within 2 days.",
-            "Optimized invoice PDF generation from ~2 minutes to under 5 seconds through SQL optimization and caching, while reducing daily email bursting from 6+ hours to under 20 minutes for ~6,000 invoices delivered to 2,000+ customers.",
+            "Optimized invoice PDF generation from ~2 minutes to under 5 seconds through SQL optimization and caching, while reducing daily invoice emailing (1,000+ a day) from 6+ hours to under 20 minutes.",
             "Engineered parallel Oracle EBS OM-to-AR migration using wrapper programs and concurrent requests, reducing one month's processing time from ~7 days to 6–8 hours.",
             "Developed a Node.js SCADA dashboard integrating MySQL and OCI data for 110,558+ farmers and 2,349 DCS societies.",
         ],
