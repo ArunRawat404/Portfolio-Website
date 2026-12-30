@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oracle EBS Forms on Linux: How We Made It Work | Arun Rawat</title>
+  <meta name="description" content="How we got Oracle EBS Forms (frmservlet) running on Linux: the clientBrowser error, Forms closing by itself, freezes, and the open source tool we built." />
+  <meta name="author" content="Arun Rawat" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#010103" />
+  <link rel="canonical" href="https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Arun Rawat" />
+  <meta property="og:title" content="Oracle EBS Forms doesn't support Linux desktops, so we made it work ourselves" />
+  <meta property="og:description" content="How we got Oracle EBS Forms (frmservlet) running on Linux: the clientBrowser error, Forms closing by itself, freezes, and the open source tool we built." />
+  <meta property="og:url" content="https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/" />
+  <meta property="og:image" content="https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@ArunRawat404" />
+  <meta property="article:published_time" content="2026-12-30" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/#article",
+      "headline": "Oracle EBS Forms doesn't support Linux desktops, so we made it work ourselves",
+      "description": "How we got Oracle EBS Forms (frmservlet) running on Linux: the clientBrowser error, Forms closing by itself, freezes, and the open source tool we built.",
+      "url": "https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/",
+      "mainEntityOfPage": "https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/",
+      "image": "https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/cover.png",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "en",
+      "keywords": "Oracle EBS, Oracle Forms, Linux, frmservlet, JNLP, OpenWebStart, Java 8",
+      "author": {
+        "@type": "Person",
+        "@id": "https://arunrawat404.vercel.app/#person",
+        "name": "Arun Rawat",
+        "url": "https://arunrawat404.vercel.app/"
+      },
+      "publisher": {
+        "@id": "https://arunrawat404.vercel.app/#person"
+      },
+      "isPartOf": {
+        "@id": "https://arunrawat404.vercel.app/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Arun Rawat",
+          "item": "https://arunrawat404.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://arunrawat404.vercel.app/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Oracle EBS Forms doesn't support Linux desktops, so we made it work ourselves",
+          "item": "https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/general-sans" />
+  <link rel="stylesheet" href="/blog/blog.css" />
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="/">Arun</a>
+      <span><a href="/blog/">Blog</a><a href="/#projects">Projects</a><a href="/#contact">Contact</a></span>
+    </nav>
+  </header>
+  <main>
+    <article>
+<h1>Oracle EBS Forms doesn't support Linux desktops, so we made it work ourselves</h1>
+<p class="subtitle">How two Linux users got tired of a slow remote desktop, made a jugaad (a quick homemade fix), and then turned it into an open source tool.</p>
+<p class="meta">By <a href="/" rel="author">Arun Rawat</a> · <time datetime="2026-12-30">30 December 2026</time></p>
+<p>Our team works on Oracle E-Business Suite. Some of us use Windows and some of us, including me, use Linux.</p>
+<p>For the Windows people, life is simple. You log in to EBS in the browser, click a form, a small file downloads, and the form opens.</p>
+<p>On Linux you do the same thing, the same file downloads, and then nothing happens. Oracle doesn't certify Linux desktops for EBS Forms.</p>
+<p>The EBS home page works fine on Linux because it's just a website. But a lot of the real work happens in Forms, which is an old Java desktop application. If Forms doesn't open, you can't do much.</p>
+<h2>The remote desktop days</h2>
+<p>We were moving fast and nobody had time to investigate this, so we did the obvious thing and used remote Windows desktops. There were two of them. My teammate Sachin used one and I used the other.</p>
+<p>I worked like this for 3 to 4 months. It was slow from the start, but it worked, so we lived with it.</p>
+<p>Then one of the two machines stopped working properly. Now Sachin and I were on the same one. Sometimes he used it, sometimes I did, and that was okay until our work overlapped. When we both needed it, the machine got so slow that nothing worked. And on some days the power went out where that machine was, so it went down and took our work with it.</p>
+<p>All this just to open a form. My own laptop was sitting right there, doing nothing except showing me a slow picture of another computer.</p>
+<p>At some point Sachin and I got fed up and decided to make it run on Linux.</p>
+<h2>What is that small file?</h2>
+<p>When you click a form in EBS, the browser downloads a file called <code>frmservlet</code>. It has no extension, so it looks like junk. If you open it in a text editor you'll see XML.</p>
+<p>It's a JNLP file, from a technology called Java Web Start. The file basically says: download these Java files from this server, and start the application with these settings.</p>
+<p>Java Web Start used to come with Oracle's Java. It was removed in Java 11, and Linux distributions don't give you one that works with EBS out of the box. So we needed something else to open that file.</p>
+<h2>Making it work, one error at a time</h2>
+<p>Sachin uses CachyOS, which is based on Arch. We sat together at his system and started trying things. A few didn't work at all.</p>
+<p><strong>First try: IcedTea-Web.</strong> This is the older open source version of Java Web Start. It gave us an empty window, and that was it.</p>
+<p><strong>Second try: OpenWebStart.</strong> This is a newer open source project that does the same job. It got further, and gave us a proper error:</p>
+<pre><code>Applet Parameter clientBrowser is not valid
+</code></pre>
+<p>This one was a bit funny once we understood it. The file from EBS has a setting called <code>clientBrowser</code>. The Forms client checks it against a list of browsers it knows, and that list only has Windows and Mac browsers. On Linux every value fails, even an empty one.</p>
+<p>But if the setting is not there at all, the check is skipped. So the fix was to delete one line from the file:</p>
+<pre><code>sed -i '/name=&quot;clientBrowser&quot;/d' frmservlet
+</code></pre>
+<p><strong>Then Forms opened, and closed by itself after 3 or 4 seconds.</strong> There was no error and nothing useful on the screen. This was the most annoying one.</p>
+<p>From the logs we could see that Forms was connecting to the server properly, and then Java was shutting down. The reason was in how OpenWebStart starts things. In the version we used (1.14), its launcher starts the application, and when the starting part is done, it closes Java. For most applications that's fine because they run in their own process. Forms runs inside the same process, so it was getting closed along with it.</p>
+<p>OpenWebStart has two parts, a launcher and an engine that does the actual work. So we skipped the launcher and started the engine directly with Java. Forms opened, and this time it stayed open.</p>
+<p><strong>One more error wasted our time:</strong></p>
+<pre><code>MalformedURLException: Illegal character in URL
+</code></pre>
+<p>It looks like a network or Java problem. It's neither. Each <code>frmservlet</code> file has one-time login tickets inside, so it works only once and expires quickly. We were testing again and again with the same old file. With a fresh download it works.</p>
+<h2>The jugaad version</h2>
+<p>Sachin and I put all of this in one small shell function called <code>ebs</code>. It picked the latest file, removed that one line, and started Forms the right way.</p>
+<p>Then I moved it to my system, which is Linux Mint. It needed changes, because the packages and the shell were different. Forms opened, I was happy, and then I clicked View → Requests and the whole window froze.</p>
+<p>This was a new one. We hadn't seen it on Sachin's machine. I took a thread dump, which shows what every part of a Java program is doing at that moment, and it was a deadlock. Two parts were waiting for each other forever. One of them was the accessibility bridge, which connects Java to screen readers. On my system it was on by default. I turned it off for Forms only, and the freeze was gone.</p>
+<p>We used this version for around a month. There was no remote desktop and no waiting for each other. It was fast enough and it did the job.</p>
+<p>But it was a jugaad. The paths were hardcoded, the server address was written inside the script, and it worked on exactly two laptops.</p>
+<h2>Why not make it proper?</h2>
+<p>After a month I thought, we can't be the only two people with this problem. If there's a third person on Linux somewhere using a remote desktop just to open a form, they shouldn't have to go through all this again.</p>
+<p>So I started building it as a real open source tool, something anyone can set up with a simple installer. It's called <strong>forms-launcher</strong>.</p>
+<p>It's a Bash script. There's no server and nothing running in the background waiting for you. The flow is:</p>
+<ol>
+<li>You run <code>forms-launcher</code> and it opens your EBS login page in the browser.</li>
+<li>You log in and click a form, like you always do.</li>
+<li>The tool is watching your Downloads folder. When a new <code>frmservlet</code> arrives, it picks it up.</li>
+<li>It removes the <code>clientBrowser</code> line, finds Java 8 on your system, and starts the OpenWebStart engine directly.</li>
+<li>Forms opens on your own desktop.</li>
+</ol>
+<p>You can also skip the terminal and open Forms by clicking the download in the browser.</p>
+<p>Making it work on other people's machines was a different kind of work. In our version, if something broke, I knew where to look. Someone else won't. A few things I had to fix on the way:</p>
+<p><strong>Java kept running after closing Forms.</strong> I found old Java processes still sitting in memory, 300 to 400 MB each. You close the window, but some background threads stay alive, so Java never exits. A connected Forms session always has a thread called <code>HeartBeat</code>. So the tool watches for that thread, and when it's gone, it stops Java.</p>
+<p><strong>The download opened in a text editor.</strong> The desktop looked at the file, saw XML, and opened an editor. The installer now adds a rule so the desktop recognises the file by its name.</p>
+<p><strong>The same form could start twice.</strong> Both the browser and the terminal could pick up the same file, and since a file works only once, the second one would fail. Now each download is started only once.</p>
+<p><strong>Every distro is different.</strong> Ubuntu and Arch have Java 8 in their repositories. Debian 12 and Fedora don't. OpenWebStart gives a <code>.deb</code> file but nothing for Fedora. The installer takes care of these differences and asks before it installs anything.</p>
+<p>I also tried newer Java versions, because who wants to install Java 8 today? Java 11 didn't work for us, and with Java 17 I got a blank white window. The Forms client uses things that were removed from later versions of Java, so it has to be Java 8.</p>
+<h2>Does it work?</h2>
+<p>I tested it with a real EBS 12.2 system on Linux Mint, Arch, Debian 12 and Fedora. Mint is my actual laptop. The other three I tested in Docker with a small desktop inside. I used Chrome, Chromium and Firefox.</p>
+<p>Some things you should know before you try it:</p>
+<ul>
+<li>It needs Java 8. The installer can install it for you.</li>
+<li>Oracle doesn't support this setup. If you raise a ticket with them, reproduce the problem on Windows or Mac first.</li>
+<li>I've only tested it with EBS 12.2. Newer standalone Oracle Forms versions are not tested.</li>
+<li>The first time, Java shows a security warning. Check the server name and tick the option to remember it. When I didn't tick it, a second warning came while Forms was loading and the window got stuck.</li>
+</ul>
+<h2>Try it</h2>
+<pre><code>git clone https://github.com/ArunRawat404/forms-launcher.git
+cd forms-launcher
+./install.sh
+</code></pre>
+<p>It asks for your EBS address during the install. After that you run <code>forms-launcher</code> and log in.</p>
+<p>The code is on GitHub under the MIT license: <a href="https://github.com/ArunRawat404/forms-launcher">github.com/ArunRawat404/forms-launcher</a></p>
+<p>If it works on your system, there's a small "Works on my system" form in the repo. Please fill it, because I can't test every distro myself. If it doesn't work, open an issue and tell me what you saw.</p>
+<p>None of this would work without <a href="https://github.com/karakun/OpenWebStart">OpenWebStart</a>, so thanks to the people who maintain it.</p>
+<p>The first version was made by me and Sachin, sitting at one laptop and fixing one error after another. I haven't opened that remote desktop since.</p>
+<p><em>This is an independent project. It is not made or supported by Oracle. Oracle and Java are trademarks of Oracle and/or its affiliates.</em></p>
+    </article>
+  </main>
+  <footer>
+    <p><a href="/">Arun Rawat</a> is a Software Engineer in Bengaluru, India, working with Node.js, Python and Oracle EBS.</p>
+    <p><a href="https://github.com/ArunRawat404">GitHub</a> · <a href="https://www.linkedin.com/in/arunrawat404/">LinkedIn</a> · <a href="https://x.com/arunrawat404">X (Twitter)</a></p>
+  </footer>
+</body>
+
+</html>

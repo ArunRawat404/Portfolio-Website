@@ -23,6 +23,10 @@ Contact: arunrawatar404@gmail.com
 - [Crypto Wallet Browser Extension](https://github.com/ArunRawat404/crypto-wallet): Browser crypto wallet built with React, Moralis APIs and Web3.js.
 - [AI Customer Support Chat](https://spur-chat-nine.vercel.app/): Full-stack AI support chat with saved conversations and switchable LLMs (React, TypeScript, Node.js, PostgreSQL, OpenAI/Claude/Gemini). Code: https://github.com/ArunRawat404/spur-chat
 
+## Articles
+
+- [Oracle EBS Forms doesn't support Linux desktops, so we made it work ourselves](https://arunrawat404.vercel.app/blog/oracle-ebs-forms-on-linux/): How we got Oracle EBS Forms (frmservlet) running on Linux: the clientBrowser error, Forms closing by itself, freezes, and the open source tool we built.
+
 ## Profiles
 
 - [GitHub](https://github.com/ArunRawat404)

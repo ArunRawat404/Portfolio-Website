@@ -31,6 +31,11 @@ export const navLinks = [
     },
     {
         id: 5,
+        name: 'Blog',
+        href: '/blog/',
+    },
+    {
+        id: 6,
         name: 'Contact',
         href: '#contact',
     },

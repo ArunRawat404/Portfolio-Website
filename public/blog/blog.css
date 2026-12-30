@@ -1,0 +1,27 @@
+/* Styles for the static pages under /blog. Colours match the main site. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #010103; color: #d6d9e9; font: 18px/1.75 "General Sans", sans-serif; }
+a { color: #fff; text-underline-offset: 3px; }
+header { position: sticky; top: 0; background: rgba(0, 0, 0, .9); border-bottom: 1px solid #1c1c21; }
+nav { max-width: 760px; margin: 0 auto; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; }
+nav a { color: #a3a3a3; text-decoration: none; font-size: 16px; }
+nav a:hover { color: #fff; }
+nav span { display: flex; gap: 20px; }
+nav .brand { font-size: 20px; font-weight: 700; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px; }
+h1 { margin: 0 0 16px; color: #fff; font-size: clamp(30px, 5vw, 42px); line-height: 1.25; }
+h2 { margin: 48px 0 12px; color: #fff; font-size: 26px; line-height: 1.35; }
+strong { color: #fff; }
+.subtitle { margin: 0 0 16px; color: #afb0b6; font-size: 20px; line-height: 1.6; }
+.meta { margin: 0 0 36px; color: #afb0b6; font-size: 15px; }
+li { margin: 8px 0; }
+code { padding: 2px 6px; border-radius: 4px; background: #1c1c21; color: #e4e4e6; font-size: .88em; overflow-wrap: anywhere; }
+pre { padding: 16px; overflow-x: auto; border: 1px solid #1c1c21; border-radius: 8px; background: #0e0e10; line-height: 1.6; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.card { margin-top: 32px; padding: 24px; border: 1px solid #1c1c21; border-radius: 8px; background: #0e0e10; }
+.card h2 { margin: 0 0 12px; font-size: 22px; }
+.card h2 a { text-decoration: none; }
+.card h2 a:hover { text-decoration: underline; }
+.card p { margin: 0 0 12px; color: #afb0b6; }
+footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 40px; border-top: 1px solid #1c1c21; color: #afb0b6; font-size: 15px; }
+footer p { margin: 0 0 8px; }
