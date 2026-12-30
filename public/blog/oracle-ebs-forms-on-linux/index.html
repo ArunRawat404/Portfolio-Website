@@ -144,6 +144,10 @@
 <li>It removes the <code>clientBrowser</code> line, finds Java 8 on your system, and starts the OpenWebStart engine directly.</li>
 <li>Forms opens on your own desktop.</li>
 </ol>
+<figure>
+<img src="/blog/oracle-ebs-forms-on-linux/demo.gif" width="1000" height="542" loading="lazy" alt="forms-launcher in a Linux terminal waiting for the frmservlet download, then Oracle EBS Forms opening on the desktop" />
+<figcaption>forms-launcher opening a real EBS form on my laptop. Private details are blurred.</figcaption>
+</figure>
 <p>You can also skip the terminal and open Forms by clicking the download in the browser.</p>
 <p>Making it work on other people's machines was a different kind of work. In our version, if something broke, I knew where to look. Someone else won't. A few things I had to fix on the way:</p>
 <p><strong>Java kept running after closing Forms.</strong> I found old Java processes still sitting in memory, 300 to 400 MB each. You close the window, but some background threads stay alive, so Java never exits. A connected Forms session always has a thread called <code>HeartBeat</code>. So the tool watches for that thread, and when it's gone, it stops Java.</p>
