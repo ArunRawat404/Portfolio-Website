@@ -353,7 +353,7 @@ export const workExperiences = [
     {
         id: 2,
         name: 'Aximox',
-        pos: 'Backend Developer',
+        pos: 'Backend Engineer',
         duration: 'July 2025 - August 2025',
         icon: '/assets/aximox.jpeg',
         points: [
